@@ -15,7 +15,7 @@ The same metrics system must work in both modes and must reflect real mount/fetc
 - Once mounted, sections stay mounted in the active mode to avoid refetch on revisit.
 
 ## Ownership Map
-- `app.tsx`: orchestration owner.
+- `root-app.tsx`: orchestration owner.
 - `view-mode-switcher.tsx`: mode switching UI owner.
 - `verification-card.tsx`: verification guidance owner.
 - `infinite-sections-view.tsx`: infinite mode rendering owner.
@@ -60,7 +60,7 @@ Props:
 Responsibilities:
 - Render long vertical list.
 - Wrap each section with `lazy-section.tsx`.
-- Keep view-specific logic isolated from `app.tsx`.
+- Keep view-specific logic isolated from `root-app.tsx`.
 
 ### 4) `tabs-sections-view.tsx`
 Props:
@@ -97,7 +97,7 @@ Responsibilities:
 
 Extension point:
 - Add new adapters (`localStorage`, `api`) inside `view-mode-contract.ts` setup.
-- `app.tsx` should not change when persistence backend changes.
+- `root-app.tsx` should not change when persistence backend changes.
 
 ### 7) `sections/*.tsx`
 Props:
@@ -117,7 +117,7 @@ Responsibilities:
 - Provide subscribe/snapshot hooks for `MetricsPanel`.
 
 ## Reuse Recipe (Tomorrow)
-1. Keep `app.tsx`, view components, `lazy-section.tsx`, `use-visible-mount.ts`, `metrics-store.ts`, and `state/view-mode-contract.ts`.
+1. Keep `root-app.tsx`, view components, `lazy-section.tsx`, `use-visible-mount.ts`, `metrics-store.ts`, and `state/view-mode-contract.ts`.
 2. Replace `section-registry.ts` with your new component catalog and order.
 3. Add new `sectionType` values in `api/types.ts`.
 4. Add new lazy module mappings in `SECTION_COMPONENTS`.

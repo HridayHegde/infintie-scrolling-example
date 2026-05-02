@@ -1,7 +1,7 @@
 import ReactDOM from 'react-dom/client';
 import { MantineProvider } from '@mantine/core';
 import '@mantine/core/styles.css';
-import { App } from './app';
+import { App } from './root-app';
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <MantineProvider defaultColorScheme="light">
