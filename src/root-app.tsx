@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { AppShell, Container, Group, Stack, Title } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { metricsStore } from './api/metrics-store';
@@ -17,7 +17,7 @@ export function App(): JSX.Element {
   const isSmallScreen = useMediaQuery('(max-width: 1024px)');
   const [viewMode, setViewMode] = useState<ViewMode>(() => viewModeContract.getMode());
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     metricsStore.initializeSections(SECTIONS, 12);
     metricsStore.markInitialRender();
     metricsStore.addEvent(`Mode initialized: ${viewMode}`);
