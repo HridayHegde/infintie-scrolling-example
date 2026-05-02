@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Alert, Badge, Card, Group, Loader, Stack, Text, Title } from '@mantine/core';
 import { getExecutiveSummary } from '../api';
-import { metricsStore } from '../api/metricsStore';
+import { metricsStore } from '../api/metrics-store';
 import type { BaseSectionProps, ExecutiveSummaryPayload } from '../api/types';
 
 function toErrorMessage(error: unknown): string {

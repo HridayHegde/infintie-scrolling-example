@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Alert, Badge, Card, Grid, Group, Loader, Progress, Stack, Text, Title } from '@mantine/core';
 import { getAnalytics } from '../api';
-import { metricsStore } from '../api/metricsStore';
+import { metricsStore } from '../api/metrics-store';
 import type { AnalyticsPayload, BaseSectionProps } from '../api/types';
 
 function toErrorMessage(error: unknown): string {

@@ -11,7 +11,7 @@ import {
   Title,
 } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
-import { deriveMetrics, useMetricsState } from '../api/metricsStore';
+import { deriveMetrics, useMetricsState } from '../api/metrics-store';
 
 function asElapsed(value: number | null, start: number): string {
   if (value === null) {

@@ -99,6 +99,15 @@ function noteBody(sectionId: string, index: number, rng: () => number): string {
   )}, then compare before/after mount and fetch timings.`;
 }
 
+/**
+ * Fetches summary text data for one executive-summary section instance.
+ *
+ * @returns {Promise<ExecutiveSummaryPayload>} Object with:
+ * - `sectionId`: section instance id
+ * - `heading`: section title text
+ * - `highlights`: short key-point strings
+ * - `paragraphs`: long-form content for stress rendering
+ */
 export async function getExecutiveSummary(sectionId: string): Promise<ExecutiveSummaryPayload> {
   const rng = createRng(hashString(`exec-${sectionId}`));
   const delay = delayFor(sectionId, 1);
@@ -131,6 +140,14 @@ export async function getExecutiveSummary(sectionId: string): Promise<ExecutiveS
   };
 }
 
+/**
+ * Fetches chart-like row data for one performance section instance.
+ *
+ * @returns {Promise<PerformancePayload>} Object with:
+ * - `sectionId`: section instance id
+ * - `timeframe`: display label for the sample window
+ * - `rows`: metric rows with current/target/trend/utilization
+ */
 export async function getPerformance(sectionId: string): Promise<PerformancePayload> {
   const rng = createRng(hashString(`perf-${sectionId}`));
   const delay = delayFor(sectionId, 2);
@@ -167,6 +184,14 @@ export async function getPerformance(sectionId: string): Promise<PerformancePayl
   };
 }
 
+/**
+ * Fetches card-grid insight data for one insights section instance.
+ *
+ * @returns {Promise<InsightsPayload>} Object with:
+ * - `sectionId`: section instance id
+ * - `focusArea`: display grouping label
+ * - `items`: insight cards with title/description/impact/confidence
+ */
 export async function getInsights(sectionId: string): Promise<InsightsPayload> {
   const rng = createRng(hashString(`insight-${sectionId}`));
   const delay = delayFor(sectionId, 3);
@@ -196,6 +221,14 @@ export async function getInsights(sectionId: string): Promise<InsightsPayload> {
   };
 }
 
+/**
+ * Fetches detailed analytics card data for one analytics section instance.
+ *
+ * @returns {Promise<AnalyticsPayload>} Object with:
+ * - `sectionId`: section instance id
+ * - `segment`: display segment label
+ * - `cards`: metric cards with score/delta/status/progress
+ */
 export async function getAnalytics(sectionId: string): Promise<AnalyticsPayload> {
   const rng = createRng(hashString(`analytics-${sectionId}`));
   const delay = delayFor(sectionId, 4);
@@ -230,6 +263,15 @@ export async function getAnalytics(sectionId: string): Promise<AnalyticsPayload>
   };
 }
 
+/**
+ * Fetches long-form notes and checklist data for one notes section instance.
+ *
+ * @returns {Promise<NotesPayload>} Object with:
+ * - `sectionId`: section instance id
+ * - `author`: notes author label
+ * - `entries`: note blocks with title/body/tags
+ * - `checklist`: validation checklist lines
+ */
 export async function getNotes(sectionId: string): Promise<NotesPayload> {
   const rng = createRng(hashString(`notes-${sectionId}`));
   const delay = delayFor(sectionId, 5);

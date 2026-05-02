@@ -1,8 +1,8 @@
 import { ReactNode, Suspense, useEffect } from 'react';
 import { Card, Skeleton, Stack, Text, Title } from '@mantine/core';
-import { useVisibleMount } from '../hooks/useVisibleMount';
+import { useVisibleMount } from '../hooks/use-visible-mount';
 import type { SectionType } from '../api/types';
-import { metricsStore } from '../api/metricsStore';
+import { metricsStore } from '../api/metrics-store';
 
 interface LazySectionProps {
   sectionId: string;
